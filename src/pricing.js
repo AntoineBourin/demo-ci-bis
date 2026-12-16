@@ -19,7 +19,7 @@ export function computeOrder(lines, promoCode = "") {
   const promo = mathRound(PROMO_CODES[promoCode.toUpperCase().trim()] ?? 0);
   const discount = mathRound(subtotal * promo);
   const shipping = mathRound(
-    subtotal === 0 || subtotal - discount > FREE_SHIPPING_FROM ? 0 : SHIPPING_COST,
+    subtotal === 0 || subtotal - discount >= FREE_SHIPPING_FROM ? 0 : SHIPPING_COST,
   );
   const total = mathRound(subtotal - discount + shipping);
   return { subtotal, discount, shipping, total };
